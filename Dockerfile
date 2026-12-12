@@ -17,7 +17,7 @@ RUN npm run build --prefix client
 # ================================
 # Stage 2: .NET build + publish
 # ================================
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 # Copy csproj files first (for caching restore)
