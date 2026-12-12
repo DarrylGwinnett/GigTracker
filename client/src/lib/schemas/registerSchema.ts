@@ -7,4 +7,4 @@ export const registerSchema = z.object({
   displayName: requiredString('displayName')
 });
 
-export type RegisterSchema = z.infer<typeof registerSchema>;
+export type RegisterSchema = z.input<typeof registerSchema>;
