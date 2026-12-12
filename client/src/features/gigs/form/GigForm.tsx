@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useGigs } from '../../../lib/hooks/useGigs';
 import { useNavigate, useParams } from 'react-router';
 import { useForm } from 'react-hook-form';
-import { gigSchema, type GigSchema } from '../../../lib/schemas/gigSchema';
+import { gigSchema, type GigSchemaInput } from '../../../lib/schemas/gigSchema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import TextInput from '../../../app/layout/shared/TextInput';
 import SelectInput from '../../../app/layout/shared/SelectInput';
@@ -12,7 +12,7 @@ import DateTimeInput from '../../../app/layout/shared/DateTimeInput';
 import LocationInput from '../../../app/layout/shared/LocationInput';
 
 export default function GigForm() {
-  const { reset, handleSubmit, control } = useForm<GigSchema>({
+  const { reset, handleSubmit, control } = useForm<GigSchemaInput>({
     resolver: zodResolver(gigSchema),
     mode: 'onTouched',
   });
@@ -33,7 +33,7 @@ export default function GigForm() {
       });
   }, [gig, reset]);
 
-  const onSubmit = async (data: GigSchema) => {
+  const onSubmit = async (data: GigSchemaInput) => {
     const { location, ...rest } = data;
     const flattenedData = {
       ...rest,
@@ -72,7 +72,7 @@ export default function GigForm() {
         flexDirection="column"
         gap={3}
       >
-        <TextInput<GigSchema> control={control} name="title" />
+        <TextInput<GigSchemaInput> control={control} name="title" />
         <Box display="flex" gap={3}>
           <TextInput control={control} name="artist" />
           <SelectInput control={control} name="genre" items={genreOptions} />

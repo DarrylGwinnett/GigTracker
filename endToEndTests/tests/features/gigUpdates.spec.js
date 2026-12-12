@@ -18,7 +18,7 @@ test.describe('Gig update flow', () => {
     await gigDashboard.findEventByOrganiser('Bob');
     await gigDetailsPage.getManageEvent().click();
     await expect(gigForm.getHeading()).toHaveText('Edit Gig');
-    let description = await gigForm.getDescription().getT;
+    let description = await gigForm.getDescription();
     description = description + ' - updated';
     await gigForm.fillDescription(description);
     await gigForm.clickSubmit();
@@ -30,7 +30,7 @@ test.describe('Gig update flow', () => {
   test('Can only edit own gigs', async ({ page }) => {
     let gigDetailsPage = new GigDetailsPage(page);
     let gigDashboard = new GigDashboard(page);
-    await gigDashboard.findEventByOrganiser('Tim');
+    await gigDashboard.findEventByOrganiser('Bob');
     await expect(gigDetailsPage.getManageEvent()).not.toBeVisible();
   });
 

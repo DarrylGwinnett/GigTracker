@@ -1,16 +1,16 @@
 import { Page } from '@playwright/test';
-import { GigSchema } from '../../client/src/lib/schemas/gigSchema';
+import { GigSchemaInput } from '../../client/src/lib/schemas/gigSchema';
 
 export class GigForm {
   constructor(private readonly page: Page) {}
 
-  async createGig(gigData: GigSchema) {
+  async createGig(gigData: GigSchemaInput) {
     await this.fillTitle(gigData.title);
     await this.fillArtist(gigData.artist);
     await this.fillDescription(gigData.description);
     await this.selectGenre(gigData.genre);
     await this.selectLocation(gigData.location.venue, gigData.location.venue);
-    await this.selectDateTime(gigData.date);
+    await this.selectDateTime(gigData.date as Date);
     await this.clickSubmit();
   }
 

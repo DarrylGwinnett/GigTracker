@@ -17,7 +17,7 @@ RUN npm run build --prefix client
 # ================================
 # Stage 2: .NET build + publish
 # ================================
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 # Copy csproj files first (for caching restore)
@@ -42,7 +42,7 @@ RUN dotnet publish "API.csproj" -c Release -o /app/publish
 # ================================
 # Stage 3: Final runtime image
 # ================================
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 WORKDIR /app
 COPY --from=build /app/publish .
 

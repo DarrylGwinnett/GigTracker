@@ -16,4 +16,4 @@ export const gigSchema = z.object({
     })
 });
 
-export type GigSchema = z.infer<typeof gigSchema>;
+export type GigSchemaInput = z.input<typeof gigSchema>;
